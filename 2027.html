@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى ندى | نهاية 2026 وبداية 2027</title>
+    
+    <!-- استدعاء خطوط عربية أنيقة من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS للتنسيق المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* تعريف الألوان والخطوط الأساسية */
+        :root {
+            --bg-deep: #070b1a;
+            --bg-mid: #13112d;
+            --pink-soft: #ff85b3;
+            --pink-glow: #ff4d94;
+            --gold-soft: #ffd6a5;
+            --text-warm: #fff5f8;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(circle at 50% 20%, #1a163a 0%, #0b0e23 55%, #050712 100%);
+            color: var(--text-warm);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* خط أميري لاسم ندى */
+        .font-amiri {
+            font-family: 'Amiri', serif;
+        }
+
+        /* كانفاس الخلفية (النجوم والشهب والاحتفال) */
+        #bg-canvas, #celebration-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #bg-canvas {
+            z-index: 1;
+        }
+
+        #celebration-canvas {
+            z-index: 50;
+        }
+
+        /* حاوية الشاشات والانتقالات الناعمة */
+        .stage {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(24px) scale(0.98);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0.9s;
+            overflow-y: auto;
+        }
+
+        .stage.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        /* تأثير التوهج الزهري لاسم ندى */
+        .pink-glow-name {
+            color: #ffb3d1;
+            text-shadow:
+                0 0 12px rgba(255, 133, 179, 0.8),
+                0 0 28px rgba(255, 77, 148, 0.65),
+                0 0 55px rgba(255, 77, 148, 0.4);
+            animation: softPulse 3.5s ease-in-out infinite;
+        }
+
+        /* تأثير التوهج الذهبي/الزهري لرقم 2027 */
+        .year-glow {
+            background: linear-gradient(135deg, #fff5f8 0%, #ffd6a5 40%, #ff85b3 80%, #ff4d94 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 25px rgba(255, 133, 179, 0.45))
+                    drop-shadow(0 0 50px rgba(255, 214, 165, 0.25));
+            animation: floatY 4.5s ease-in-out infinite;
+        }
+
+        /* الأزرار المتوهجة الأنيقة */
+        .glow-btn {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 133, 179, 0.25), rgba(255, 77, 148, 0.35));
+            border: 1px solid rgba(255, 179, 209, 0.55);
+            color: #fff5f8;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 30px rgba(255, 77, 148, 0.25),
+                        inset 0 0 15px rgba(255, 133, 179, 0.2);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+        }
+
+        .glow-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .glow-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 38px rgba(255, 77, 148, 0.45),
+                        inset 0 0 20px rgba(255, 133, 179, 0.35);
+            border-color: rgba(255, 214, 231, 0.9);
+        }
+
+        .glow-btn:hover::before {
+            left: 100%;
+        }
+
+        .glow-btn:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        /* البطاقة الزجاجية (Glassmorphism) للرسالة */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 133, 179, 0.05));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 179, 209, 0.28);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        /* هالة ضوئية ناعمة في الخلفية */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.35;
+        }
+
+        /* مؤشر الكتابة الناعم */
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background-color: #ff85b3;
+            margin-right: 4px;
+            vertical-align: middle;
+            animation: blink 0.9s infinite;
+        }
+
+        @keyframes softPulse {
+            0%, 100% {
+                text-shadow:
+                    0 0 12px rgba(255, 133, 179, 0.75),
+                    0 0 26px rgba(255, 77, 148, 0.55),
+                    0 0 48px rgba(255, 77, 148, 0.3);
+            }
+            50% {
+                text-shadow:
+                    0 0 18px rgba(255, 133, 179, 1),
+                    0 0 38px rgba(255, 77, 148, 0.8),
+                    0 0 70px rgba(255, 77, 148, 0.5);
+            }
+        }
+
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* تحسين التمرير على الهواتف */
+        .stage::-webkit-scrollbar {
+            width: 4px;
+        }
+        .stage::-webkit-scrollbar-thumb {
+            background: rgba(255, 133, 179, 0.3);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- هالات لونية هادئة في الخلفية -->
+    <div class="ambient-orb w-72 h-72 bg-pink-500/30 top-[-60px] right-[-60px]"></div>
+    <div class="ambient-orb w-80 h-80 bg-indigo-500/25 bottom-[-80px] left-[-60px]"></div>
+
+    <!-- كانفاس النجوم المتلألئة -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- كانفاس المؤثرات الاحتفالية (قلوب ونجوم وكونفيتي) -->
+    <canvas id="celebration-canvas"></canvas>
+
+    <!-- الشاشة الأولى: نهاية 2026 مع من نحب -->
+    <main id="stage-1" class="stage active">
+        <div class="text-center max-w-lg mx-auto px-4">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-pink-300/25 text-pink-200 text-xs sm:text-sm mb-8 backdrop-blur-sm">
+                <span>✨</span>
+                <span>رسالة خاصة قبل بداية السنة الجديدة</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-bold leading-relaxed mb-10 text-white/95 drop-shadow-[0_0_20px_rgba(255,133,179,0.25)]">
+                نهاية <span class="text-pink-300">2026</span> مع من نحب
+            </h1>
+
+            <button id="btn-to-stage-2" class="glow-btn rounded-full px-10 py-4 text-lg sm:text-xl font-bold tracking-wide cursor-pointer">
+                اضغط هنا
+            </button>
+        </div>
+    </main>
+
+    <!-- الشاشة الثانية: 2027 والدخول إليها -->
+    <section id="stage-2" class="stage">
+        <div class="text-center max-w-lg mx-auto px-4">
+            <p class="text-pink-200/80 text-sm sm:text-base mb-2 tracking-wider">
+                أهلاً بسنة جديدة مليئة بالخير والجمال
+            </p>
+
+            <div class="year-glow text-7xl sm:text-9xl font-extrabold tracking-widest mb-10 select-none" dir="ltr">
+                2027
+            </div>
+
+            <button id="btn-to-stage-3" class="glow-btn rounded-full px-10 py-4 text-lg sm:text-xl font-bold cursor-pointer inline-flex items-center gap-3">
+                <span>أدخل إلى 2027</span>
+                <span class="text-xl">✨</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- الشاشة الثالثة: اسم ندى بالأعلى + البطاقة الزجاجية للرسالة -->
+    <section id="stage-3" class="stage justify-start sm:justify-center pt-10 pb-10">
+        <div class="w-full max-w-xl mx-auto flex flex-col items-center">
+            
+            <!-- اسم ندى في الأعلى باللون الزهري المتوهج -->
+            <div class="text-center mb-6 sm:mb-8">
+                <h2 class="font-amiri pink-glow-name text-6xl sm:text-7xl font-bold leading-tight select-none">
+                    ندى
+                </h2>
+                <div class="h-0.5 w-24 mx-auto mt-2 rounded-full bg-gradient-to-r from-transparent via-pink-400 to-transparent opacity-80"></div>
+            </div>
+
+            <!-- البطاقة الزجاجية للرسالة -->
+            <div class="glass-card w-full rounded-3xl p-6 sm:p-9 text-center relative">
+                <div class="text-pink-300/70 text-sm mb-4 font-medium tracking-wide">
+                    31 ديسمبر 2026 &nbsp;•&nbsp; بداية 2027
+                </div>
+
+                <!-- نص الرسالة بتأثير الكتابة الناعم -->
+                <div id="message-container" class="text-base sm:text-lg leading-loose text-pink-50/95 min-h-[190px] sm:min-h-[210px] font-normal whitespace-pre-line"></div>
+
+                <!-- توقيع لطيف يظهر بعد اكتمال الكتابة -->
+                <div id="message-signature" class="mt-6 pt-4 border-t border-pink-200/15 text-pink-300 text-sm sm:text-base opacity-0 transition-opacity duration-1000">
+                    كل عام وأنتِ بألف خير ✨
+                </div>
+            </div>
+
+            <!-- أزرار التحكم السفلية -->
+            <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+                <button id="btn-hearts" class="px-5 py-2.5 rounded-full bg-pink-500/20 hover:bg-pink-500/35 border border-pink-300/40 text-pink-100 text-sm font-medium transition-all active:scale-95 cursor-pointer inline-flex items-center gap-2 backdrop-blur-md">
+                    <span>أرسل قلوباً</span>
+                    <span>💖</span>
+                </button>
+
+                <button id="btn-restart" class="px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/20 text-white/80 text-sm font-medium transition-all active:scale-95 cursor-pointer inline-flex items-center gap-2 backdrop-blur-md">
+                    <span>إعادة من البداية</span>
+                    <span>↻</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ================================
+        // 1. إدارة المراحل والانتقالات
+        // ================================
+        const stage1 = document.getElementById('stage-1');
+        const stage2 = document.getElementById('stage-2');
+        const stage3 = document.getElementById('stage-3');
+
+        const btnToStage2 = document.getElementById('btn-to-stage-2');
+        const btnToStage3 = document.getElementById('btn-to-stage-3');
+        const btnRestart = document.getElementById('btn-restart');
+        const btnHearts = document.getElementById('btn-hearts');
+
+        const messageContainer = document.getElementById('message-container');
+        const messageSignature = document.getElementById('message-signature');
+
+        // نص الرسالة الخاصة لندى
+        const messageText = `مع نهاية عام 2026، كان أجمل ما فيه وجود أشخاص مثلكِ يجعلون الأيام أهدأ وأكثر جمالاً ودفئاً.
+
+شكراً لكِ على كل لحظة جميلة، وكل ابتسامة، وكل طاقة لطيفة أضفتِها لهذا العام.
+
+مع بداية 2027، أتمنى لكِ سنة تشبه قلبكِ النقي؛ مليئة بالراحة، والضحك الصادق، والنجاح، وكل الأمنيات التي تنتظرينها وتستحقينها وأكثر.
+
+تستحقين دائماً أجمل الأشياء يا ندى...`;
+
+        let typingTimer = null;
+
+        function showStage(stageToShow) {
+            [stage1, stage2, stage3].forEach(s => s.classList.remove('active'));
+            stageToShow.classList.add('active');
+            stageToShow.scrollTop = 0;
+        }
+
+        // تأثير الكتابة اللطيف للرسالة
+        function startTypewriter() {
+            clearTimeout(typingTimer);
+            messageContainer.innerHTML = '';
+            messageSignature.classList.remove('opacity-100');
+            messageSignature.classList.add('opacity-0');
+
+            let index = 0;
+            const cursor = document.createElement('span');
+            cursor.className = 'typing-cursor';
+
+            function typeNext() {
+                if (index < messageText.length) {
+                    const char = messageText.charAt(index);
+                    const textNode = document.createTextNode(char);
+                    if (cursor.parentNode === messageContainer) {
+                        messageContainer.insertBefore(textNode, cursor);
+                    } else {
+                        messageContainer.appendChild(textNode);
+                        messageContainer.appendChild(cursor);
+                    }
+                    index++;
+                    // سرعة مريحة وقابلة للقراءة
+                    const delay = char === '\n' ? 280 : (char === '،' || char === '.') ? 180 : 38;
+                    typingTimer = setTimeout(typeNext, delay);
+                } else {
+                    // إظهار التوقيع بعد الانتهاء
+                    setTimeout(() => {
+                        if (cursor.parentNode === messageContainer) {
+                            cursor.remove();
+                        }
+                        messageSignature.classList.remove('opacity-0');
+                        messageSignature.classList.add('opacity-100');
+                    }, 350);
+                }
+            }
+
+            setTimeout(typeNext, 450);
+        }
+
+        // أحداث الأزرار
+        btnToStage2.addEventListener('click', () => {
+            showStage(stage2);
+            launchBurst(22);
+        });
+
+        btnToStage3.addEventListener('click', () => {
+            launchBurst(85);
+            showStage(stage3);
+            startTypewriter();
+        });
+
+        btnHearts.addEventListener('click', () => {
+            launchBurst(45);
+        });
+
+        btnRestart.addEventListener('click', () => {
+            clearTimeout(typingTimer);
+            showStage(stage1);
+        });
+
+        // ================================
+        // 2. خلفية النجوم المتلألئة (Canvas)
+        // ================================
+        const bgCanvas = document.getElementById('bg-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        let stars = [];
+        let shootingStars = [];
+
+        function resizeCanvases() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+            celebCanvas.width = window.innerWidth;
+            celebCanvas.height = window.innerHeight;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            const count = Math.min(Math.floor((bgCanvas.width * bgCanvas.height) / 6500), 170);
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * bgCanvas.width,
+                    y: Math.random() * bgCanvas.height,
+                    radius: Math.random() * 1.6 + 0.3,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.015 + 0.005,
+                    phase: Math.random() * Math.PI * 2,
+                    tint: Math.random() > 0.78 ? '#ffb3d1' : '#ffffff'
+                });
+            }
+        }
+
+        function maybeAddShootingStar() {
+            if (Math.random() < 0.006 && shootingStars.length < 2) {
+                shootingStars.push({
+                    x: Math.random() * bgCanvas.width,
+                    y: Math.random() * (bgCanvas.height * 0.45),
+                    len: Math.random() * 90 + 50,
+                    speed: Math.random() * 8 + 6,
+                    alpha: 1
+                });
+            }
+        }
+
+        function animateBg() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+
+            // رسم النجوم المتلألئة
+            for (const s of stars) {
+                s.phase += s.speed;
+                const currentAlpha = 0.25 + (Math.sin(s.phase) + 1) * 0.35;
+                bgCtx.beginPath();
+                bgCtx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                bgCtx.fillStyle = s.tint;
+                bgCtx.globalAlpha = currentAlpha;
+                bgCtx.fill();
+            }
+
+            // رسم الشهب الخفيفة
+            maybeAddShootingStar();
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                const st = shootingStars[i];
+                st.x -= st.speed;
+                st.y += st.speed * 0.55;
+                st.alpha -= 0.018;
+
+                if (st.alpha <= 0) {
+                    shootingStars.splice(i, 1);
+                    continue;
+                }
+
+                const grad = bgCtx.createLinearGradient(st.x, st.y, st.x + st.len, st.y - st.len * 0.55);
+                grad.addColorStop(0, `rgba(255, 200, 222, ${st.alpha})`);
+                grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+                bgCtx.globalAlpha = 1;
+                bgCtx.strokeStyle = grad;
+                bgCtx.lineWidth = 1.6;
+                bgCtx.beginPath();
+                bgCtx.moveTo(st.x, st.y);
+                bgCtx.lineTo(st.x + st.len, st.y - st.len * 0.55);
+                bgCtx.stroke();
+            }
+
+            bgCtx.globalAlpha = 1;
+            requestAnimationFrame(animateBg);
+        }
+
+        // ================================
+        // 3. مؤثرات الاحتفال (قلوب ونجوم وكونفيتي)
+        // ================================
+        const celebCanvas = document.getElementById('celebration-canvas');
+        const celebCtx = celebCanvas.getContext('2d');
+        let particles = [];
+        const celebColors = ['#ff85b3', '#ff4d94', '#ffd6a5', '#fff5f8', '#ffc2d1'];
+
+        function launchBurst(count = 60) {
+            const originX = celebCanvas.width / 2;
+            const originY = celebCanvas.height * 0.52;
+
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6 + 2.5;
+                const shapes = ['heart', 'circle', 'star'];
+                const shape = shapes[Math.floor(Math.random() * shapes.length)];
+
+                particles.push({
+                    x: originX + (Math.random() - 0.5) * 60,
+                    y: originY + (Math.random() - 0.5) * 40,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - Math.random() * 3.5,
+                    size: Math.random() * 8 + 5,
+                    color: celebColors[Math.floor(Math.random() * celebColors.length)],
+                    alpha: 1,
+                    gravity: 0.09 + Math.random() * 0.05,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.12,
+                    shape
+                });
+            }
+        }
+
+        function drawHeart(ctx, size) {
+            ctx.beginPath();
+            ctx.moveTo(0, size * 0.3);
+            ctx.bezierCurveTo(-size * 0.5, -size * 0.2, -size, size * 0.35, 0, size);
+            ctx.bezierCurveTo(size, size * 0.35, size * 0.5, -size * 0.2, 0, size * 0.3);
+            ctx.fill();
+        }
+
+        function drawStar(ctx, radius) {
+            ctx.beginPath();
+            for (let i = 0; i < 5; i++) {
+                const outerX = Math.cos((18 + i * 72) * Math.PI / 180) * radius;
+                const outerY = -Math.sin((18 + i * 72) * Math.PI / 180) * radius;
+                const innerX = Math.cos((54 + i * 72) * Math.PI / 180) * (radius * 0.45);
+                const innerY = -Math.sin((54 + i * 72) * Math.PI / 180) * (radius * 0.45);
+                if (i === 0) ctx.moveTo(outerX, outerY);
+                else ctx.lineTo(outerX, outerY);
+                ctx.lineTo(innerX, innerY);
+            }
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function animateCelebration() {
+            celebCtx.clearRect(0, 0, celebCanvas.width, celebCanvas.height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.rotSpeed;
+                p.alpha -= 0.011;
+
+                if (p.alpha <= 0 || p.y > celebCanvas.height + 40) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                celebCtx.save();
+                celebCtx.translate(p.x, p.y);
+                celebCtx.rotate(p.rotation);
+                celebCtx.globalAlpha = p.alpha;
+                celebCtx.fillStyle = p.color;
+
+                if (p.shape === 'heart') {
+                    drawHeart(celebCtx, p.size * 0.8);
+                } else if (p.shape === 'star') {
+                    drawStar(celebCtx, p.size * 0.7);
+                } else {
+                    celebCtx.beginPath();
+                    celebCtx.arc(0, 0, p.size * 0.35, 0, Math.PI * 2);
+                    celebCtx.fill();
+                }
+
+                celebCtx.restore();
+            }
+
+            requestAnimationFrame(animateCelebration);
+        }
+
+        // تشغيل كل شيء بعد تحميل الصفحة
+        window.addEventListener('resize', resizeCanvases);
+        window.onload = function () {
+            resizeCanvases();
+            animateBg();
+            animateCelebration();
+        };
+    </script>
+</body>
+</html>
