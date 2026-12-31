@@ -45,7 +45,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 540px;
+      max-width: 600px;
       text-align: center;
     }
 
@@ -70,7 +70,7 @@
 
     h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800; line-height: 1.3; }
 
-    .subtitle { color: var(--muted); font-size: 1.05rem; line-height: 1.8; max-width: 420px; }
+    .subtitle { color: var(--muted); font-size: 1.05rem; line-height: 1.8; max-width: 440px; }
 
     .year-2027 {
       font-size: clamp(4rem, 16vw, 6.5rem);
@@ -85,7 +85,9 @@
 
     .card {
       width: 100%;
-      padding: 36px 26px;
+      max-height: 82dvh;
+      overflow-y: auto;
+      padding: 34px 26px;
       border-radius: 24px;
       background: var(--glass);
       border: 1px solid var(--border);
@@ -95,16 +97,32 @@
       flex-direction: column;
       align-items: center;
       gap: 16px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 110, 199, 0.45) transparent;
     }
 
     .pink-name {
-      font-size: clamp(2.2rem, 8vw, 3.2rem);
+      font-size: clamp(2.3rem, 8vw, 3.4rem);
       font-weight: 800;
       color: var(--pink);
       text-shadow: 0 0 24px var(--pink-glow);
+      line-height: 1.2;
     }
 
-    .message { font-size: 1.08rem; line-height: 1.95; color: var(--text); }
+    .message {
+      font-size: 1.06rem;
+      line-height: 2;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .message p {
+      margin-bottom: 14px;
+    }
+
+    .message p:last-child {
+      margin-bottom: 0;
+    }
 
     .btn {
       margin-top: 6px;
@@ -152,9 +170,20 @@
     <section class="stage" id="stage-3">
       <div class="card">
         <h2 class="pink-name">ندى</h2>
-        <p class="message">
-          في نهاية 2026 وبداية 2027، أتمنى لك عاماً مليئاً بالطمأنينة، والنجاح، والأيام التي تشبه قلبك الجميل. وجودك يجعل للحياة معنى أعمق، وكل عام وأنتِ بخير.
-        </p>
+        <div class="message">
+          <p>
+            ونحن نطوي صفحة 2026 بكل ما فيها من أيامٍ سريعة، ومواقف علّمتنا، ولحظاتٍ لم نكن لنتذكرها لولا وجود أشخاصٍ يمنحون الوقت معنى حقيقياً، يخطر في بالي اسمك أولاً.
+          </p>
+          <p>
+            أنتِ لستِ مجرد صديقة عابرة في ذاكرة هذا العام؛ أنتِ من تلك التفاصيل النادرة التي تخفف ثقل الأيام بكلمة صادقة، أو ضحكة عفوية، أو حضورٍ يطمئن القلب دون أن يحتاج إلى كثير من الكلام.
+          </p>
+          <p>
+            مع دخول 2027، أتمنى لكِ عاماً يليق بجمال قلبك: عاماً خفيفاً على روحك، مليئاً بالبدايات التي تفرحك، والنجاحات التي تتعبين لأجلها فتأتي أجمل مما تخيلتِ، والأشخاص الذين يحفظون ودّك كما تستحقين.
+          </p>
+          <p>
+            مهما تغيّرت السنوات وتبدلت الجداول، تبقى أمنيتي البسيطة والثابتة أن تظلّي بخير، وأن تبقى ضحكتك حاضرة، وكل عام وأنتِ الأقرب والأجمل.
+          </p>
+        </div>
         <button class="btn btn-ghost" id="btn-replay">إعادة العرض</button>
       </div>
     </section>
